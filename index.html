@@ -1,0 +1,460 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="theme-color" content="black"/>
+    <meta property="og:title" content="CAE">
+    <meta property="og:description" content="A personal website.">
+    
+    
+    
+    <link rel="icon" type="image/x-icon" href="https://files.catbox.moe/ubc7gr.gif">
+    <title>/links/</title>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ 
+
+<style>
+
+    .crt::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 5;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0% {
+  opacity: 0.00001;
+  }
+  5% {
+  opacity: 0.00009;
+  }
+  10% {
+  opacity: 0.00004;
+  }
+  15% {
+  opacity: 0.00006;
+  }
+  20% {
+  opacity: 0.00008;
+  }
+  25% {
+  opacity: 0.0006;
+  }
+  30% {
+  opacity: 0.10008;
+  }
+  35% {
+  opacity: 0.10004;
+  }
+}
+
+.crt::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: rgba(18, 16, 16, 0.1);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: flicker 0.15s infinite;
+}
+   
+
+#grid1 {
+ position: fixed;
+top: 0;
+    bottom: 0;
+    right: 0;
+    left;
+    height: 100%;
+    width: 100%;
+    z-index: -2;
+    
+  background-size: 15px 15px;
+  background-image:
+    linear-gradient(to right, #120f1c 1px, transparent 1px),
+    linear-gradient(to bottom, #120f1c 1px, transparent 1px);
+    
+    opacity: 0.2;
+    animation: scrollingBg 5s infinite linear;
+}
+#grid2 {
+ position: fixed;
+top: 0;
+    bottom: 0;
+    right: 0;
+    left;
+    height: 100%;
+    width: 100%;
+    z-index: -1;
+    
+  background-size: 50px 50px;
+  background-image:
+    linear-gradient(to right, #120f1c 1px, transparent 1px),
+    linear-gradient(to bottom, #120f1c 1px, transparent 1px);
+    
+    opacity: 0.1;
+}
+@keyframes scrollingBg {
+        from { background-position: 0px 0px; }
+
+        to { background-position: 25px -25px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .animatedBg { animation: none; }
+    }
+ 
+
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+overflow: hidden;
+color:#fff;
+font-size:12px;
+font-family: "MS UI Gothic", "Times New Roman", Times, serif;
+background-color: ;
+line-height: 16px;
+text-shadow:
+-1px -1px 0 black,
+0px -1px 0 black,
+1px -1px 0 black,
+-1px  0px 0 black,
+1px  0px 0 black,
+-1px  1px 0 black,
+0px  1px 0 black,
+1px  1px 0 black;
+}
+html {
+cursor: url("../img/cursor/curs.png"), auto;
+}
+a:hover,
+a:active {
+cursor: url("../img/cursor/pointer.png"), pointer !important;
+}
+a {
+color: #ebebeb;
+text-decoration: none;
+text-decoration: underline dotted #777;  
+font-size:12px;
+}
+p a:hover {
+background-color: rgba(90,90,90, 0.5);
+text-decoration: underline dotted #999;
+}
+p a:active {
+background-color: rgba(0,0,0, 0.6);
+color: #e8e8e8;
+text-decoration: underline dotted #999;
+}
+p {
+margin-bottom: 0px;
+margin-top: 0px;
+}
+body {
+position: relative;
+min-height: 100vh;
+}
+::selection {
+background: rgba(0,0,0,0.7);
+color: #737373;
+}
+.cathedral {
+position: fixed;
+inset: 0;
+z-index: 1;
+overflow: hidden;
+pointer-events: none;
+}
+.cathedral::before {
+image-rendering:pixelated;
+content: "";
+position: absolute;
+inset: 0;
+width: 300%;
+height: 100%;
+background-image: url("https://file.garden/Zw9kyjgvxin58h7K/cath2.png");
+background-repeat: repeat-x;
+background-size: auto 100vh;
+background-position: bottom left;
+animation: cathedralDrift 200s linear infinite;
+transform-origin: center bottom;
+filter: brightness(165%);
+}
+.cathedral::after {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(
+to bottom,
+rgba(0, 0, 0, 0.9) 0%,
+rgba(0, 0, 0, .35) 35%,
+rgba(0, 0, 0, .0) 55%,
+rgba(0, 0, 0, .65) 82%,
+rgba(0, 0, 0, 0.7) 100%
+);
+}
+@keyframes cathedralDrift {
+0% {
+transform: translateX(0) scale(1);
+}
+100% {
+transform: translateX(-33.333%);
+}
+}
+.title {
+position: fixed;
+top: 38px;
+left: 140px;
+z-index: 4;
+transform: translateX(-50%);
+margin: 0;
+color: #fff;
+font: italic 48px "Times New Roman", serif;
+text-shadow: -1px -1px 0 black, 0px -1px 0 black, 1px -1px 0 black, -1px 0px 0 black, 1px 0px 0 black, -1px 1px 0 black, 0px 1px 0 black, 1px 1px 0 black;
+}
+.home {
+font-size: 12px;
+align-self: flex-start;
+line-height:1.2;
+filter:opacity(0.95);
+text-shadow:
+-1px -1px 0 black,
+0px -1px 0 black,
+1px -1px 0 black,
+-1px  0px 0 black,
+1px  0px 0 black,
+-1px  1px 0 black,
+0px  1px 0 black,
+1px  1px 0 black;
+text-decoration: underline dotted #999;
+}
+.gate {
+position: fixed;
+top: 0;
+right: 0;
+height: 100vh;
+width: auto;
+z-index: 3;
+pointer-events: none;
+user-select: none;
+}
+.fade {
+position: fixed;
+inset: 0;
+z-index: 2;
+pointer-events: none;
+background: linear-gradient(
+to right,
+rgba(0, 0, 0, 0.75) 0%,
+rgba(0, 0, 0, 0.35) 5%,
+rgba(0, 0, 0, 0.3) 18%,
+rgba(0, 0, 0, 0.0) 35%
+);
+}.quote {
+z-index: 5;
+color: rgba(255,255,255,0.82);
+font: 13px "MS Gothic", monospace;
+font-style:italic;
+line-height: 16px;
+white-space: normal;
+text-shadow: -1px -1px 0 black, 0px -1px 0 black, 1px -1px 0 black, -1px 0px 0 black, 1px 0px 0 black, -1px 1px 0 black, 0px 1px 0 black, 1px 1px 0 black;
+}
+.content {
+position: fixed;
+top: 105px;
+left: 50px;
+max-width: 490px;
+max-height: calc(100vh - 150px);
+overflow-y: auto;
+overflow-x: hidden;
+z-index: 6;
+display: flex;
+flex-direction: column;
+padding-right: 8px;
+
+scrollbar-width: none;
+-ms-overflow-style: none;
+}
+
+.content::-webkit-scrollbar {
+display: none;
+}
+.buttons {
+display: flex;
+flex-wrap: wrap;
+gap: 7px;
+transition: filter 0.2s ease;
+}
+.buttons img {
+width: 88px;
+height: 31px;
+image-rendering: pixelated;
+filter: grayscale(95%) brightness(100%) contrast(100%) sepia(100%) hue-rotate(180deg) saturate(100%);
+transition: filter 0.2s ease;
+margin-bottom: -4px;
+}
+.buttons img:nth-child(4) {
+width: 32px;
+height: 32px;
+image-rendering: pixelated;
+filter: grayscale(95%) brightness(100%) contrast(100%) sepia(100%) hue-rotate(180deg) saturate(100%);
+transition: filter 0.2s ease;
+}
+.buttons img:hover {
+filter: grayscale(0%) brightness(100%) contrast(100%)  sepia(0%); 
+}
+.buttons img:active {
+transform: translateY(1px);
+}
+.mini {
+display: flex;
+flex-wrap: wrap;
+gap: 7px;
+margin-top: 7px;
+}
+.mini img {
+width: 32px;
+height: 32px;
+image-rendering: pixelated;
+filter: grayscale(95%) brightness(100%) contrast(90%) sepia(100%) hue-rotate(180deg) saturate(100%);
+transition: filter 0.2s ease;
+}
+.mini img:hover {
+filter: grayscale(0%) brightness(100%) contrast(100%)  sepia(0%); 
+}
+.mini img:active {
+transform: translateY(1px);
+}
+h2 {
+font-family: Times;
+font-size:21px;
+font-weight:normal;
+text-shadow: -1px -1px 0 black, 0px -1px 0 black, 1px -1px 0 black, -1px 0px 0 black, 1px 0px 0 black, -1px 1px 0 black, 0px 1px 0 black, 1px 1px 0 black;
+font-style:italic;
+margin-top: 5px;
+margin-bottom: 15px;
+}
+</style>
+</head>
+<body>
+ <div class="crt"></div>
+<div class="fade"></div>
+<div class="cathedral"></div>
+<p class="title">outbound</p>
+
+<div class="content">
+<p class="quote">
+    宇宙に始まりはあるが終わりはない。　—-無限 <br> 
+星にもまた始まりはあるが、自らの力をもって滅び逝く。　—-有限<br> 
+英知を持つ者こそ、最も愚かであること。歴史からも読み取れる。
+</p>
+ <br>
+  <h2>sites i like </h2>
+<div class="buttons">
+  <a target="_blank" href="https://www.virtuagirl.net/"><img src="img/button/virtua.gif"></a>
+  <a target="_blank" href="https://l337.neocities.org/"><img src="img/button/l337.gif"></a>
+  <a target="_blank" href="https://psyop-26.neocities.org/"><img src="img/button/psyop.gif"></a>
+  <a target="_blank" href="https://piggie.party/"><img src="img/button/piggie.gif"></a>
+  <a target="_blank" href="https://moonlightsword.neocities.org/"><img src="img/button/moonlightsword.gif"></a>
+  <a target="_blank" href="https://necpc98.blogspot.com/"><img src="img/button/pc98.gif"></a>
+  <a target="_blank" href="https://kaworu.love/"><img src="img/button/kaworu.gif"></a>
+  <a target="_blank" href="https://visce.neocities.org/"><img src="img/button/visce.gif"></a>
+  <a target="_blank" href="https://waxwing.neocities.org/"><img src="img/button/waxwing.png"></a>
+  <a target="_blank" href="https://cloverbell.neocities.org/"><img src="img/button/cloverbell.gif"></a>
+  <a target="_blank" href="https://hiraethbecomesastar.neocities.org/"><img src="img/button/hiraeth.png"></a>
+  <a target="_blank" href="https://spinebreaker.neocities.org/"><img src="img/button/spine.gif"></a>
+  <a target="_blank" href="https://rice.place/"><img src="https://rice.place/button/placebutton.gif"></a>
+  <a target="_blank" href="https://killian102004.neocities.org/"><img src="img/button/killian.png"></a>
+  <a target="_blank" href="https://sweetheartmemory.neocities.org"><img style="image-rendering:auto" src="https://sweetheartmemory.neocities.org/swthrt.gif"></a>
+  <a target="_blank" href="https://doctorarabelle.neocities.org/"><img src="img/button/arabelle.gif"></a>
+  <a target="_blank" href="https://kiramekirari.neocities.org/"><img src="https://kiramekirari.neocities.org/kiramekirari_icon2.gif"></a>
+  <a target="_blank" href="https://cobie.nekoweb.org/"><img src="https://cobie.nekoweb.org/button.gif"></a>
+  <a target="_blank" href="https://soramimicake.nekoweb.org/"><img src="https://soramimicake.nekoweb.org/images/My%20art/IMG_3325.gif"></a>
+  <a target="_blank" href="https://egark.neocities.org/"><img src="img/button/egark.gif"></a>
+  <a target="_blank" href="https://thelesserword.neocities.org/"><img src="https://thelesserword.neocities.org/Testing/images/LesserwordButton.jpg"></a>
+  <a target="_blank" href="https://maggotgirl2002.neocities.org/"><img src="https://maggotgirl2002.neocities.org/about%20asetts/maggotgirlbutton.gif"></a>
+  <a target="_blank" href="https://isolvationjoy.neocities.org/"><img src="img/button/isolvation.gif"></a>
+  <a target="_blank" href="https://skeltrr.neocities.org/"><img src="https://skeltrr.neocities.org/Assets/skeltrrbutton.gif"></a>
+  <a target="_blank" href="https://snails.town/"><img src="img/button/snails.png"></a>
+  <a target="_blank" href="https://literaturegirl.neocities.org/"><img src="https://literaturegirl.neocities.org/img/button.png"></a>
+  <a target="_blank" href="https://hal.nekoweb.org/"><img src="https://hal.nekoweb.org/sitebutton.png"></a>
+  <a target="_blank" href="https://imgename.neocities.org/"><img src="https://imgename.neocities.org/button2.gif"></a>
+  <a target="_blank" href="https://vrelle.neocities.org/"><img src="https://vrelle.neocities.org/indximages/btn.png"></a>
+  <a target="_blank" href="https://nymphblood.neocities.org/"><img src="https://nymphblood.neocities.org/images/webbutton/primordial3.gif"></a>
+  <a target="_blank" href="https://nogood-angel.moe/"><img src="https://nogood-angel.moe/assets/graphics/buttons/button1.webp"></a>
+    <a target="_blank" href="https://falsedawn.neocities.org/"><img src="https://falsedawn.neocities.org/assets/images/personal-buttons/dark-v1.webp"></a>
+  <a target="_blank" href="https://halovian.nekoweb.org/"><img src="https://halovian.nekoweb.org/images/tiny/halovian2.gif"></a>
+  <a target="_blank" href="https://poppet.nekoweb.org/"><img src="https://poppet.nekoweb.org/assets/button.png"></a>
+  <a target="_blank" href="https://cythkill.neocities.org/"><img src="https://cythkill.neocities.org/webbutton.gif"></a>
+  <a target="_blank" href="https://thursdaysmonsoon.moe/"><img src="https://thursdaysmonsoon.moe/assets/buttons/b1.png"></a>
+  <a target="_blank" href="https://sweet-pea.neocities.org"><img src="img/button/sweet-pea.gif"></a>
+  <a target="_blank" href="https://zampyre.nekoweb.org/"><img src="https://zampyre.nekoweb.org/images/zampyrebutton.gif"></a>
+  <a target="_blank" href="https://her.nekoweb.org"><img src="https://file.garden/aOCBrSuXPw8tOlnO/Fixedblinkie.gif"></a>
+  <a target="_blank" href="https://unatsumi.serv00.net/"><img src="https://unatsumi.serv00.net/linkout/88x31.png"></a>
+  
+</div>
+<div class="mini">
+<img src="img/32x32.gif">
+<a target="_blank" href="https://www.valentinely.cc/"><img src="img/button/lapin.gif"></a>
+  <a target="_blank" href="https://mudflower.earth/"><img src="https://mudflower.earth/buttons/mudflower-doll_32.gif"></a>
+  <a target="_blank" href="https://treflemefle.nekoweb.org/"><img src="https://treflemefle.nekoweb.org/IMG/Buttons/meflebuttonsmall-1.png"></a>
+  <a target="_blank" href="https://ophanimkei.com/"><img src="https://ophanimkei.com/meatgirl.gif"></a>
+  <a target="_blank" href="https://mewchara.neocities.org/"><img src="https://mewchara.neocities.org/assets/mewrose.gif"></a>
+
+</div>
+<br>
+ <h2>web surfing </h2>
+ <p><a target="_blank" href="https://www.cameronsworld.net/">CAMERON'S WORLD</a> a web-collage of text and images excavated from the buried neighbourhoods of archived GeoCities pages.
+ <br><br>
+ <a target="_blank" href="https://blog.geocities.institute/">ONE TERABYTE OF KILOBYTE AGE</a> an archival blog that studies webpages and web design of the early internet.
+ <br><br>
+ <a target="_blank" href="https://ayakiri.egoism.jp/syoujonoheya/syoujonoheya.html">永遠なるショウジョの部屋</a>
+  The Eternal Girl's Room, a Japanese guro pixel doll dress-up game.
+  <br><br>
+  <a target="_blank" href="https://archive.sacred-texts.com/index.htm">INTERNET SACRED TEXT ARCHIVE</a>
+  an archive of digital copies and free downloads of religious, mythological, folkloric, occult and esoteric texts.
+ <br><br>
+ <a target="_blank" href="https://www.glastonberrygrove.net/main_l.html">GLASTONBERRY GROVE</a>
+  a Twin Peaks fan website.
+ <br><br>
+ <a target="_blank" href="https://yokai.com/">YOKAI.COM</a>
+  an illustrated online database of yokai; ghosts, demons, monsters, shapeshifters, and other supernatural or paranormal entities in traditional Japanese folklore.
+ <br><br>
+ <a target="_blank" href="http://undergroundfortress.web.fc2.com/index.html">UNDERGROUNDFORTRESS.WEB.FC2.COM</a>
+  the website of Japanese artist Yuko Tatsushima.
+ <br><br>
+ <a target="_blank" href=" https://www.alice-in-wonderland.net/">ALICE-IN-WONDERLAND.NET</a>
+  a website all about Lewis Carroll's Alice in Wonderland.
+ <br><br></p>
+ <p><a href="../"><span class="home">← Click here to return home...</span></a></p>
+</div>
+
+
+
+    </div>
+
+
+
+
+
+
+</body>
+</html>
