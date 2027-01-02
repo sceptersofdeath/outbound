@@ -255,10 +255,69 @@ font-style:italic;
 margin-top: 5px;
 margin-bottom: 15px;
 }
+
+    
+.parallax {
+position: fixed;
+right: 0;
+bottom: 0;
+pointer-events: none;
+will-change: transform;
+}
+.parallax {
+position: fixed;
+right: 0;
+bottom: 0;
+pointer-events: none;
+will-change: transform;
+width: auto;
+height: auto;
+zoom: 0.7;
+}
+.left-flower {
+left: 0;
+right: auto !important;
+zoom: 0.75;
+}
+@media (max-width: 700px) {
+body {
+margin: 0;
+padding: 15px;
+overflow-x: hidden;
+margin-left:0;
+}
+.content {
+backdrop-filter: blur(0px);
+}
+.container {
+width: 100%;
+max-width: 100%;
+}
+.main {
+width: 100%;
+}
+}
+.parallax {
+transform-origin: bottom right;
+}
+
+    
 </style>
 </head>
 <body>
  <div class="crt"></div>
+    <img src="https://lovepill.nekoweb.org/bg/back.png" class="parallax layer" data-depth="0.05" data-right="0">
+
+<img src="https://lovepill.nekoweb.org/bg/left.png"
+class="parallax layer left-flower"
+data-depth="0.05">
+
+<img src="https://lovepill.nekoweb.org/bg/1.png" class="parallax layer" data-depth="0.02" data-right="250">
+<img src="https://lovepill.nekoweb.org/bg/2.png" class="parallax layer" data-depth="0.03" data-right="460">
+<img src="https://lovepill.nekoweb.org/bg/3.png" class="parallax layer" data-depth="0.045" data-right="315">
+<img src="https://lovepill.nekoweb.org/bg/4.png" class="parallax layer" data-depth="0.03" data-right="0">
+<img src="https://lovepill.nekoweb.org/bg/5.png" class="parallax layer" data-depth="0.01" data-right="0">
+<img src="https://lovepill.nekoweb.org/bg/6.png" class="parallax layer" data-depth="0.015" data-right="220">
 
 <p class="title">outbound</p>
 
